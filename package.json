@@ -1,0 +1,10 @@
+{
+  "name": "ai-games-feed",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "install": "cd frontend && npm install && cd ../server && npm install",
+    "build": "cd frontend && npm run build && cd ../server && npm run build",
+    "start": "node server/dist/index.js"
+  }
+}

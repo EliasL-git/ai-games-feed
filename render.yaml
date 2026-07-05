@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: ai-games-feed
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: cd frontend && npm install && npm run build && cd ../server && npm install && npx tsup src/index.ts --format esm --out-dir dist
+    startCommand: node server/dist/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: CORS_ORIGIN
+        value: https://ai-games-feed.onrender.com
+
+databases:
+  - name: ai-games-feed-db
+    plan: free
+    region: oregon
+    postgresMajorVersion: 16

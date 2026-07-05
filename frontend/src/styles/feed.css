@@ -1,0 +1,203 @@
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* --- Create bar --- */
+.create-bar {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #111;
+  border-bottom: 1px solid #222;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.create-bar input {
+  flex: 1;
+  padding: 12px 16px;
+  background: #1a1a2e;
+  border: 1px solid #333;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.create-bar input:focus {
+  border-color: #ff6b35;
+}
+
+.create-bar input::placeholder {
+  color: #555;
+}
+
+.create-bar button {
+  padding: 12px 20px;
+  background: #ff6b35;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.create-bar button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.create-bar button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* --- Feed (vertical snap scroll) --- */
+.feed {
+  flex: 1;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.feed::-webkit-scrollbar {
+  display: none;
+}
+
+/* --- Game card --- */
+.game-card {
+  height: 100vh;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-card .canvas-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a0a;
+  position: relative;
+}
+
+.game-card .canvas-wrapper canvas {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 8px;
+}
+
+.game-card .game-info {
+  padding: 12px 16px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.9));
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.game-card .game-info h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.game-card .game-info p {
+  font-size: 13px;
+  color: #999;
+}
+
+.game-card .game-stats {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+}
+
+.game-card .game-stats span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.game-card .action-bar {
+  display: flex;
+  gap: 8px;
+  padding: 8px 16px 16px;
+  background: #000;
+}
+
+.game-card .action-bar button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #1a1a2e;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.game-card .action-bar button.liked {
+  color: #ff6b35;
+  border-color: #ff6b35;
+}
+
+.game-card .action-bar button:hover {
+  background: #222;
+}
+
+/* --- Loading / empty --- */
+.app-loading {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #666;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #222;
+  border-top-color: #ff6b35;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.empty-state {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #555;
+  text-align: center;
+  padding: 40px;
+}
+
+.empty-state h2 {
+  font-size: 24px;
+  color: #888;
+}
